@@ -42,7 +42,8 @@
     <div class="tabs"><button class="btn on" type="button" id="tabTrip">Service trip</button><button class="btn" type="button" id="tabReceipt">Receipt</button></div>
     <div id="tripForm">
       <label for="tripDate">Date</label><input type="date" id="tripDate">
-      <label for="tripNote">What was it for?</label><input type="text" id="tripNote" placeholder="e.g. paid SFELAPCO bill, let in the aircon technician">
+      <label for="tripCat">What was it for?</label><select id="tripCat"></select>
+      <label for="tripNote">Details <span class="opt" id="tripNoteOpt">(optional)</span></label><input type="text" id="tripNote" placeholder="e.g. let in the aircon technician">
       <p class="lede" id="tripFeeLine"></p>
       <button class="btn primary" type="button" id="tripSave">Log trip</button>
     </div>
@@ -50,7 +51,7 @@
       <label for="rDate">Date</label><input type="date" id="rDate">
       <label for="rAmount">Amount (₱)</label><input type="number" id="rAmount" inputmode="decimal" min="1" step="0.01">
       <label for="rCat">Category</label>
-      <select id="rCat"><option>Cleaning supplies</option><option>Maintenance</option><option>Repair</option><option>Bills</option><option>Other</option></select>
+      <select id="rCat"></select>
       <label for="rNote">Note <span class="opt">(optional)</span></label><input type="text" id="rNote">
       <label>Photo of the receipt <span class="opt">(under ₱200: a note is enough)</span></label>
       <div class="upload"><input type="file" id="rFile" accept="image/*"><button type="button" class="btn" id="rPick">Take or choose photo</button><span class="fname" id="rName">No photo yet</span></div>
@@ -82,10 +83,11 @@ function show(j) {
   $("monthLabel").textContent = `${MON[m-1]} ${y} · ${j.property}`;
   $("total").textContent = peso(s.total);
   $("tripFeeLine").textContent = `Each service trip is ${peso(j.tripFee)}.`;
+  if (j.tasks && j.tasks.length) fillTasks(j.tasks);
   $("lines").innerHTML = "";
   [[`Cleanings: ${s.cleanings.length} × ${peso(j.cleaningFee)}`, s.cleaningTotal], [`Service trips: ${s.trips.length}`, s.tripTotal], [`Receipts: ${s.receipts.length}`, s.receiptTotal]]
     .forEach(([k, v]) => { const a = document.createElement("span"), b = document.createElement("span"); a.textContent = k; b.textContent = peso(v); $("lines").append(a, b); });
-  const items = [].concat(s.cleanings.map(c => `${fmt(c.date)} · cleaning`), s.trips.map(t => `${fmt(t.date)} · trip${t.note ? " · " + t.note : ""}`),
+  const items = [].concat(s.cleanings.map(c => `${fmt(c.date)} · cleaning`), s.trips.map(t => `${fmt(t.date)} · trip${t.category ? " · " + t.category : ""}${t.note ? " · " + t.note : ""}`),
     s.receipts.map(r => `${fmt(r.date)} · ${r.category} · ${peso(r.amount)}`)).sort();
   $("list").textContent = items.length ? items.join("\n") : "Nothing logged yet this month.";
   $("list").style.whiteSpace = "pre-line";
@@ -98,6 +100,13 @@ async function shrink(file) {
   return c.toDataURL("image/jpeg", 0.82).split(",")[1];
 }
 
+const TASKS = ["SFELAPCO payment", "Cleaning materials", "Grease trap", "Aircon repair", "Repainting", "Small repairs (hooks, screws, fixtures)", "Installation", "Other"];
+function fillTasks(list) {
+  ["tripCat", "rCat"].forEach(id => { const el = $(id), keep = el.value;
+    el.innerHTML = list.map(t => `<option>${t.replace(/[<>&]/g, "")}</option>`).join(""); if (list.indexOf(keep) >= 0) el.value = keep; });
+}
+fillTasks(TASKS);
+$("tripCat").onchange = () => { $("tripNoteOpt").textContent = $("tripCat").value === "Other" ? "(required)" : "(optional)"; };
 $("tripDate").value = $("rDate").value = today(); $("tripDate").max = $("rDate").max = today();
 $("tabTrip").onclick = () => { $("tabTrip").classList.add("on"); $("tabReceipt").classList.remove("on"); $("tripForm").classList.remove("hidden"); $("receiptForm").classList.add("hidden"); msg(); };
 $("tabReceipt").onclick = () => { $("tabReceipt").classList.add("on"); $("tabTrip").classList.remove("on"); $("receiptForm").classList.remove("hidden"); $("tripForm").classList.add("hidden"); msg(); };
@@ -105,7 +114,8 @@ $("rPick").onclick = () => $("rFile").click();
 $("rFile").onchange = async () => { const f = $("rFile").files[0]; if (!f) return; $("rName").textContent = "Preparing…";
   try { photo = await shrink(f); $("rName").textContent = "✓ " + f.name; } catch (e) { photo = null; $("rName").textContent = e.message; } };
 $("tripSave").onclick = async () => { const b = $("tripSave"); b.disabled = true; msg();
-  try { show(await call({ act: "trip", date: $("tripDate").value, note: $("tripNote").value.trim() })); $("tripNote").value = ""; msg("Trip logged. Thank you!"); }
+  if ($("tripCat").value === "Other" && !$("tripNote").value.trim()) { b.disabled = false; return msg("", "Please write what the trip was for."); }
+  try { show(await call({ act: "trip", date: $("tripDate").value, category: $("tripCat").value, note: $("tripNote").value.trim() })); $("tripNote").value = ""; msg("Trip logged. Thank you!"); }
   catch (e) { msg("", e.message); } finally { b.disabled = false; } };
 $("rSave").onclick = async () => { const b = $("rSave"); msg();
   if (!(+$("rAmount").value > 0)) return msg("", "Please enter the amount.");
