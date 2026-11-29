@@ -209,9 +209,10 @@ renderOthers();
 let BOOKING_ID="";
 (function prefill(){
   const q=new URLSearchParams(location.search);
-  // accepts 2026-12-12 and Smoobu's 12.12.2026 / 12/12/2026
+  // accepts 2026-12-12 and Smoobu's 12.12.26 / 12.12.2026 / 12/12/2026
   const toIso=v=>{ v=(v||"").trim(); let m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/); if(m) return v;
-    m=v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/); return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""; };
+    m=v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2}|\d{4})$/); if(!m) return "";   // Smoobu sends 29.11.26
+    const y=m[3].length===2?"20"+m[3]:m[3]; return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; };
   if(/^\d{1,12}$/.test(q.get("b")||"")) BOOKING_ID=q.get("b");
   if(toIso(q.get("a"))) $("arrival_date").value=toIso(q.get("a"));
   if(toIso(q.get("d"))) $("departure_date").value=toIso(q.get("d"));
