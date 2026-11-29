@@ -52,7 +52,7 @@
       <label for="rCat">Category</label>
       <select id="rCat"><option>Cleaning supplies</option><option>Maintenance</option><option>Repair</option><option>Bills</option><option>Other</option></select>
       <label for="rNote">Note <span class="opt">(optional)</span></label><input type="text" id="rNote">
-      <label>Photo of the receipt</label>
+      <label>Photo of the receipt <span class="opt">(under ₱200: a note is enough)</span></label>
       <div class="upload"><input type="file" id="rFile" accept="image/*"><button type="button" class="btn" id="rPick">Take or choose photo</button><span class="fname" id="rName">No photo yet</span></div>
       <button class="btn primary" type="button" id="rSave" style="margin-top:14px">Send receipt</button>
     </div>
@@ -109,7 +109,7 @@ $("tripSave").onclick = async () => { const b = $("tripSave"); b.disabled = true
   catch (e) { msg("", e.message); } finally { b.disabled = false; } };
 $("rSave").onclick = async () => { const b = $("rSave"); msg();
   if (!(+$("rAmount").value > 0)) return msg("", "Please enter the amount.");
-  if (!photo) return msg("", "Please add a photo of the receipt.");
+  if (!photo && !(+$("rAmount").value < 200 && $("rNote").value.trim())) return msg("", +$("rAmount").value < 200 ? "Add a photo, or write in the note what it was for." : "Please add a photo of the receipt.");
   b.disabled = true;
   try { show(await call({ act: "receipt", date: $("rDate").value, amount: +$("rAmount").value, category: $("rCat").value, note: $("rNote").value.trim(),
       file: { type: "image/jpeg", data: photo } }));
