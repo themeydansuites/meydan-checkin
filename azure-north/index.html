@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Check-in · The Meydan Suites</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<link rel="stylesheet" href="../shared/portal.css">
+</head>
+<body>
+<header>
+  <div class="the">THE</div>
+  <div class="name">MEYDAN</div>
+  <div class="suites">SUITES</div>
+</header>
+
+<div class="wrap">
+  <div class="progress" id="progress"></div>
+  <div class="stepname" id="stepname"></div>
+
+  <!-- STEP 0 · WELCOME -->
+  <section class="step" data-name="Welcome">
+    <div class="card">
+      <h1>We're excited to host you.</h1>
+      <p class="lede">Before your stay at Azure North, the building needs a few details from you. It takes about 5 minutes, and you won't have to fill out any paper forms. We prepare everything for you.</p>
+      <div class="note">
+        <b>Please have these ready:</b>
+        <ul>
+          <li>A photo of a government ID for each adult guest (passport for foreign guests)</li>
+          <li>If you're bringing a pet: a photo of your pet and its vaccination card</li>
+          <li>If you're bringing a car: brand, model, colour and plate number</li>
+        </ul>
+        Please complete this at least <b>3 days before arrival</b>. Azure North needs 2 days to approve guest forms, and they don't allow walk-in guests.
+      </div>
+    </div>
+    <div class="nav"><span></span><button class="btn primary" data-next>Let's begin</button></div>
+  </section>
+
+  <!-- STEP 1 · STAY -->
+  <section class="step hidden" data-name="Your stay">
+    <div class="card">
+      <h1>Your stay</h1>
+      <label>Where did you book?</label>
+      <div class="choice" id="channel">
+        <label><input type="radio" name="channel" value="Airbnb" checked> Airbnb</label>
+        <label><input type="radio" name="channel" value="Booking.com"> Booking.com</label>
+        <label><input type="radio" name="channel" value="Direct"> Direct with us</label>
+      </div>
+      <label for="booking_ref">Booking / confirmation code <span class="opt">(optional)</span></label>
+      <input type="text" id="booking_ref" placeholder="e.g. HMXXXXXXXX">
+      <div class="row">
+        <div><label for="arrival_date">Check-in date</label><input type="date" id="arrival_date" required></div>
+        <div><label for="departure_date">Check-out date</label><input type="date" id="departure_date" required></div>
+      </div>
+      <div class="row">
+        <div><label for="eta">Estimated arrival time</label><select id="eta"></select></div>
+        <div><label>Nights</label><input type="text" id="nights" readonly tabindex="-1"></div>
+      </div>
+      <p class="lede" style="font-size:14px;margin-top:10px">Check-in from <b>2:00 PM</b> · Check-out by <b>12:00 NN</b></p>
+      <div class="note warn hidden" id="lateNote">Your check-in is less than 3 days away. Please submit now and message us right away so we can ask Azure North to process your form quickly.</div>
+      <div class="err" id="err1"></div>
+    </div>
+    <div class="nav"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
+  </section>
+
+  <!-- STEP 2 · GUESTS -->
+  <section class="step hidden" data-name="Guests">
+    <div class="card">
+      <h1>Who's coming?</h1>
+      <p class="lede">The studio welcomes up to <b id="maxG">4</b> adults and children, plus <b>1 small child under 3 ft</b> as a 5th guest.</p>
+      <div class="row3">
+        <div><label for="adults">Adults</label><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="children">Children</label><select id="children"></select></div>
+        <div><label for="infants">Small child <span class="opt">(under 3 ft)</span></label><select id="infants"></select></div>
+      </div>
+      <div class="err" id="errCount"></div>
+    </div>
+
+    <div class="card">
+      <h2>Primary guest <span class="pill">our main contact</span></h2>
+      <label for="g0_name">Full name <span class="opt">(as shown on ID)</span></label>
+      <input type="text" id="g0_name" autocomplete="name">
+      <div class="row">
+        <div><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@email.com"></div>
+        <div><label for="mobile">Mobile number</label><input type="tel" id="mobile" autocomplete="tel" placeholder="+63 917 123 4567"></div>
+      </div>
+      <div class="row">
+        <div><label for="nationality">Nationality</label>
+          <select id="nationality"><option>Filipino</option><option value="other">Other (please specify)</option></select>
+          <input type="text" id="nationality_other" class="hidden" placeholder="Nationality" style="margin-top:8px">
+        </div>
+        <div><label for="g0_idtype">ID type</label><select id="g0_idtype" class="idtype"></select></div>
+      </div>
+      <label for="address">Home address</label>
+      <input type="text" id="address" autocomplete="street-address" placeholder="City / Province is fine">
+      <label>Photo of ID</label>
+      <div class="upload" data-for="g0_id"><input type="file" id="g0_id" accept="image/*,application/pdf"><button type="button" class="btn">Upload</button><span class="fname">No file yet</span></div>
+    </div>
+
+    <div class="card" id="othersCard">
+      <h2>Other guests</h2>
+      <div id="others"></div>
+    </div>
+    <div class="err" id="err2"></div>
+    <div class="nav"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
+  </section>
+
+  <!-- STEP 3 · PET -->
+  <section class="step hidden" data-name="Pets">
+    <div class="card">
+      <h1>Bringing a pet?</h1>
+      <p class="lede">Pets are welcome. One pet per stay in the studio.</p>
+      <div class="choice">
+        <label><input type="radio" name="haspet" value="no" checked> No pet<small>Just us this time</small></label>
+        <label><input type="radio" name="haspet" value="yes"> Yes, one pet<small>We'll register it with Azure</small></label>
+      </div>
+    </div>
+    <div class="card hidden" id="petCard">
+      <h2>Your pet</h2>
+      <div class="row">
+        <div><label for="pet_name">Name of pet</label><input type="text" id="pet_name"></div>
+        <div><label for="pet_age">Age of pet</label><input type="text" id="pet_age" placeholder="e.g. 3 years"></div>
+      </div>
+      <label>Type of pet</label>
+      <div class="choice">
+        <label><input type="radio" name="pet_type" value="DOG" checked> Dog</label>
+        <label><input type="radio" name="pet_type" value="CAT"> Cat</label>
+        <label><input type="radio" name="pet_type" value="OTHERS"> Other</label>
+      </div>
+      <input type="text" id="pet_type_other" class="hidden" placeholder="Please specify" style="margin-top:8px">
+      <div class="row">
+        <div><label for="pet_breed">Breed of pet</label><input type="text" id="pet_breed"></div>
+        <div><label for="pet_vax">Date of last vaccination</label><input type="date" id="pet_vax"></div>
+      </div>
+      <label>Photo of your pet</label>
+      <div class="upload" data-for="pet_photo"><input type="file" id="pet_photo" accept="image/*"><button type="button" class="btn">Upload</button><span class="fname">No file yet</span></div>
+      <label>Vaccination card</label>
+      <div class="upload" data-for="pet_card"><input type="file" id="pet_card" accept="image/*,application/pdf"><button type="button" class="btn">Upload</button><span class="fname">No file yet</span></div>
+      <div class="note">When you arrive, Azure North security at <b>B1</b> will take a quick photo of your pet (front, left and right) to complete the registration.</div>
+    </div>
+    <div class="err" id="err3"></div>
+    <div class="nav"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
+  </section>
+
+  <!-- STEP 4 · CAR & PARKING -->
+  <section class="step hidden" data-name="Car & parking">
+    <div class="card">
+      <h1>Driving in?</h1>
+      <div class="choice">
+        <label><input type="radio" name="hascar" value="no" checked> No car<small>Commuting or dropped off</small></label>
+        <label><input type="radio" name="hascar" value="yes"> Yes, bringing a car</label>
+      </div>
+    </div>
+    <div id="carBlock" class="hidden">
+      <div class="card">
+        <h2>Parking at Azure North</h2>
+        <p>You may drive straight to the tower entrance to drop off your luggage and passengers before parking.</p>
+        <p style="margin:14px 0 4px"><b>Paid parking outside (regular parking)</b><br>
+        A 24-hour paid parking area is available at Azure North:</p>
+        <ul style="margin:0 0 12px 18px;padding:0">
+          <li>First 3 hours: ₱35 fixed fee</li>
+          <li>Each hour after that: ₱10</li>
+          <li>Overnight (10 PM–8 AM): ₱150 flat rate</li>
+        </ul>
+        <p style="margin-bottom:4px"><b>Paid parking inside (private slots)</b><br>
+        Private slots inside the residential building are also available for ₱300–₱500 per night, subject to availability. We can connect you directly with a slot owner before you arrive.</p>
+        <label>Which parking would you like?</label>
+        <div class="choice">
+          <label><input type="radio" name="parking" value="outside" checked> Outside paid parking<small>Pay on site, no form needed</small></label>
+          <label><input type="radio" name="parking" value="inside"> Private slot inside<small>₱300–₱500 / night</small></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Your car</h2>
+        <div class="row">
+          <div><label for="car_brand">Car brand</label><input type="text" id="car_brand" placeholder="e.g. Toyota"></div>
+          <div><label for="car_model">Model</label><input type="text" id="car_model" placeholder="e.g. Vios"></div>
+        </div>
+        <div class="row">
+          <div><label for="car_colour">Colour</label><input type="text" id="car_colour"></div>
+          <div><label for="car_plate">Plate number</label><input type="text" id="car_plate" style="text-transform:uppercase"></div>
+        </div>
+        <div id="insideBlock" class="hidden">
+          <div class="row">
+            <div><label for="park_name">Driver's name</label><input type="text" id="park_name"></div>
+            <div><label for="park_mobile">Driver's mobile number</label><input type="tel" id="park_mobile"></div>
+          </div>
+          <div class="note">Private slots depend on availability. We'll confirm your slot and the nightly rate by message before your arrival.</div>
+        </div>
+      </div>
+    </div>
+    <div class="err" id="err4"></div>
+    <div class="nav"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Review</button></div>
+  </section>
+
+  <!-- STEP 5 · REVIEW & SIGN -->
+  <section class="step hidden" data-name="Review & sign">
+    <div class="card sum"><h1>Almost there</h1><p class="lede">Please check your details.</p><dl id="summary"></dl></div>
+    <div class="card">
+      <h2>Your signature</h2>
+      <p class="lede" style="font-size:14.5px">This goes on your Azure North Guest Advise Form<span id="sigPet"></span>.</p>
+      <canvas class="sig" id="sig"></canvas>
+      <div style="text-align:right;margin-top:6px"><button type="button" class="btn" id="sigClear" style="min-height:36px;padding:6px 16px">Clear</button></div>
+      <label class="check"><input type="checkbox" id="agreeRules"> I agree that all guests will follow the Azure North House Rules and Regulations, and I understand that fines for violations must be settled before checkout.</label>
+      <label class="check" id="agreePetWrap"><input type="checkbox" id="agreePet"> I have read and will follow Azure North's pet policy, and I'm responsible for my pet during the stay.</label>
+      <label class="check"><input type="checkbox" id="agreePrivacy"> I consent to The Meydan Suites collecting my details and ID photos, and sharing them with Azure North's property management only to register this stay (Data Privacy Act of 2012). They are deleted 30 days after checkout.</label>
+      <div class="err" id="err5"></div>
+    </div>
+    <div class="nav"><button class="btn" data-back>Back</button><button class="btn gold" id="submit">Submit</button></div>
+  </section>
+
+  <!-- STEP 6 · DONE -->
+  <section class="step hidden" data-name="All set">
+    <div class="card done-hero">
+      <div class="seal" aria-hidden="true">✓</div>
+      <h1>Congratulations, <span id="doneName"></span>!</h1>
+      <p class="lede" style="font-size:17px">You're one step away. Thank you, we've received everything.</p>
+      <ol class="tracker">
+        <li class="ok"><b>Details received</b><span>Your guest form is ready.</span></li>
+        <li class="now"><b>Sending to Azure North for approval</b><span>We're sending your form to the Azure North admin now. Please wait while they review it.</span></li>
+        <li><b>Approved form sent to you</b><span>Once it's approved and signed, we'll send it to <b id="doneEmail"></b> and to your booking chat.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Your guest form · backup copy</h2>
+      <p>Download this and keep it on your phone. If your approved form hasn't reached you by the time you arrive, <b>show this copy to security as a backup</b>. We've also emailed it to you.</p>
+      <div class="files" id="files"></div>
+      <div class="note" id="contactNote">Haven't heard from us before your arrival? Please <b>call or message us</b><span id="contactLine"></span> and we'll sort it out right away.</div>
+    </div>
+    <p class="lede" id="doneMsg" style="text-align:center;margin-top:18px">Your sanctuary is waiting. 🌴</p>
+  </section>
+
+  <footer>The Meydan Suites · Azure North, San Fernando, Pampanga</footer>
+</div>
+
+<script src="property.js"></script>
+<script src="../shared/portal.js"></script>
+</body>
+</html>

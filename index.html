@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Check-in · The Meydan Suites</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/portal.css">
+<style>
+  .props{display:grid;gap:12px}
+  .prop{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .prop:hover,.prop:focus{border-color:var(--gold);outline:none}
+  .prop b{display:block;font:500 19px Cinzel,serif;letter-spacing:.03em}
+  .prop span{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="the">THE</div>
+  <div class="name">MEYDAN</div>
+  <div class="suites">SUITES</div>
+</header>
+<div class="wrap">
+  <div class="card" style="margin-top:24px">
+    <h1>Guest check-in</h1>
+    <p class="lede">Which property are you staying at?</p>
+    <div class="props" id="props"></div>
+  </div>
+  <footer>The Meydan Suites</footer>
+</div>
+<script>
+/* One line per property. "live: false" keeps a property off this page until its check-in is ready. */
+const PROPERTIES = [
+  { code: "AZN", path: "azure-north/", name: "Azure North", place: "Monaco tower · San Fernando, Pampanga", live: true },
+  { code: "BPL", path: "bryant-parklane/", name: "Bryant Parklane", place: "Coming soon", live: false }
+];
+const live = PROPERTIES.filter(p => p.live), q = location.search;   // keep the booking details from the link
+if (live.length === 1) location.replace(live[0].path + q);         // only one property open: go straight there
+document.getElementById("props").innerHTML = live.map(p =>
+  `<a class="prop" href="${p.path}${q.replace(/"/g, "")}"><b>${p.name}</b><span>${p.place}</span></a>`).join("");
+</script>
+</body>
+</html>

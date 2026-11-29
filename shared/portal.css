@@ -1,0 +1,82 @@
+/* The Meydan Suites · check-in portal · shared look for every property */
+:root{
+  --gold:#FEB81A; --gold-deep:#E6A00A; --ink:#2B2620; --muted:#7A7166; --line:#E7E0D4;
+  --paper:#FBF8F2; --card:#FFFFFF; --ok:#3E7D4F; --warn:#B5651D; --err:#B23A2E;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--gold);color:#fff;text-align:center;padding:28px 16px 22px}
+header .the{font:600 15px Cinzel,serif;letter-spacing:.2em}
+header .name{font:500 34px Cinzel,serif;letter-spacing:.28em;margin:2px 0 0;padding-left:.28em}
+header .suites{font:400 13px Jost;letter-spacing:.42em;padding-left:.42em}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 64px}
+.progress{display:flex;gap:6px;margin:22px 0 6px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--gold)}
+.stepname{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:16px}
+h1{font:500 26px/1.25 Cinzel,serif;margin:0 0 8px;letter-spacing:.02em}
+h2{font:600 15px Jost;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px;color:var(--muted)}
+p{margin:0 0 12px}
+.lede{color:var(--muted)}
+label{display:block;font-weight:500;font-size:14px;margin:14px 0 6px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+  width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+@media (max-width:520px){.row,.row3{grid-template-columns:1fr}}
+.row3 .off label{opacity:.45}
+select:disabled{background:#F4F1EA;color:#9A9286}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.choice label{margin:0;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-weight:500;display:flex;gap:10px;align-items:flex-start;background:#fff}
+.choice label{flex-wrap:wrap;row-gap:2px}
+.choice label small{display:block;flex-basis:100%;padding-left:26px;font-weight:400;color:var(--muted);font-size:13px}
+.choice input{accent-color:var(--gold-deep);margin-top:4px}
+.choice label:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:#FFFBF0}
+.upload{border:1.5px dashed var(--line);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;background:#FFFDF8}
+.upload input{display:none}
+.upload .btn{white-space:nowrap}
+.upload .fname{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;flex:1}
+.upload.done{border-style:solid;border-color:var(--ok)}
+.upload.done .fname{color:var(--ok)}
+.upload img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 15px Jost;border-radius:999px;padding:12px 22px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:46px}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.note{background:#FFF7E3;border-left:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:14.5px;margin:12px 0}
+.note.warn{background:#FCEFE6;border-color:var(--warn)}
+.note b{font-weight:600}
+.note ul{margin:6px 0 6px 18px;padding:0}
+.err{color:var(--err);font-size:14px;margin-top:6px;min-height:0}
+.guest{border-top:1px solid var(--line);padding-top:6px;margin-top:18px}
+.guest h3{font:500 16px Jost;margin:10px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;margin:12px 0}
+.check input{accent-color:var(--gold-deep);width:18px;height:18px;margin-top:3px;flex:none}
+.sum dl{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:0;font-size:15px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0}
+canvas.sig{width:100%;height:150px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none}
+.hidden{display:none!important}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:#F1EBDF;color:var(--muted);margin-left:6px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.files a{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;background:#FFFDF8}
+.files a::before{content:"⬇";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;flex:none}
+.files a small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.done-hero{text-align:center}
+.seal{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;font-size:32px;display:grid;place-items:center;margin:4px auto 14px}
+.tracker{list-style:none;margin:20px 0 0;padding:0;text-align:left}
+.tracker li{position:relative;padding:0 0 18px 38px}
+.tracker li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;box-sizing:border-box}
+.tracker li:not(:last-child)::after{content:"";position:absolute;left:10px;top:26px;bottom:2px;width:2px;background:var(--line)}
+.tracker li.ok::before{content:"✓";border-color:var(--ok);background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center}
+.tracker li.now::before{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 5px,#fff 6px)}
+@media (prefers-reduced-motion:no-preference){.tracker li.now::before{animation:pulse 1.6s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(254,184,26,.25)}}
+.tracker b{display:block;font-weight:600}
+.tracker span{display:block;color:var(--muted);font-size:14.5px}
+.tracker span b{display:inline;font-weight:600;color:var(--ink)}
