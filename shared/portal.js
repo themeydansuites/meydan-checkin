@@ -250,6 +250,7 @@ function data(){
     primary:g[0].name, email:val("email"), mobile:val("mobile"),
     nationality: $("nationality").value==="other" ? val("nationality_other") : "Filipino",
     address:val("address"),
+    marketing_opt_in: !!($("optOffers") && $("optOffers").checked),
     pet: radio("haspet")==="yes" ? {name:val("pet_name"), type:radio("pet_type"), other:val("pet_type_other"), age:val("pet_age"), breed:val("pet_breed"), vax:val("pet_vax")} : null,
     car: radio("hascar")==="yes" ? {brand:val("car_brand"), model:val("car_model"), colour:val("car_colour"), plate:val("car_plate").toUpperCase(),
       parking:radio("parking"), driver:val("park_name"), driver_mobile:val("park_mobile")} : null
